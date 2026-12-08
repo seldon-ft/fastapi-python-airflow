@@ -1,5 +1,10 @@
-def hello():
-    print('My name is Bond, James Bond!')
+from fastapi import FastAPI
 
+app = FastAPI()
 
-hello()
+@app.get('/')
+def index():
+    return {
+        'Hello' : 'World'
+    }
+
