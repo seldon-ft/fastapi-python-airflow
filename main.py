@@ -4,14 +4,18 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import requests
 import os
+from dotenv import load_dotenv
 
-
-
-API_KEY = os.getenv('API_KEY')
+# APP CONFIG
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
+templates = Jinja2Templates(directory="templates")
+load_dotenv()
 
-url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=volume_desc&per_page=50&price_change_percentage=1h,24h,7d'
+# API CONFIG
+
+url = os.environ.get('URL')
 api_key = os.environ.get('API_KEY')
 
 headers = {
@@ -20,21 +24,12 @@ headers = {
 }
 
 
-
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-templates = Jinja2Templates(directory="templates")
-
-
-
+# APP ROUTES
 
 
 @app.get('/',response_class=HTMLResponse)
 async def index(request : Request):
     james = requests.get(url, headers=headers)
-    print(james.json())
-    
-
 
     return templates.TemplateResponse(
         request=request, name='index.html', context={
