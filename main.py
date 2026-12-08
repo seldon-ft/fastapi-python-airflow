@@ -5,9 +5,15 @@ from fastapi.templating import Jinja2Templates
 
 app = FastAPI()
 
-@app.get('/')
-def index():
-    return {
-        'Hello' : 'World'
-    }
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+templates = Jinja2Templates(directory="templates")
+
+
+
+@app.get('/',response_class=HTMLResponse)
+async def index(request : Request):
+    return templates.TemplateResponse(
+        request=request, name='index.html'
+    )
 
