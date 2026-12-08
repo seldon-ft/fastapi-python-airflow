@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-dark : #19161f
+        }
+    </style>
 </head>
 <body>
     
@@ -15,7 +20,7 @@
     {% endfor %}
 
 
-    <h1 class="text-3xl font-bold underline">
+    <h1 class="text-3xl font-bold underline bg-dark">
       Hello world!
     </h1>
 </body>
