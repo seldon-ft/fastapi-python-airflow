@@ -7,6 +7,7 @@ import os
 from dotenv import load_dotenv
 import json
 from pathlib import Path
+from fastapi.middleware.gzip import GZipMiddleware
 
 # FILE CONFIG
 
@@ -18,20 +19,7 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
-load_dotenv()
-
-# API CONFIG
-
-url = os.environ.get('URL')
-api_key = os.environ.get('API_KEY')
-
-headers = {
-    "accept" : "application/json",
-    "Authorization" : f"Bearer {api_key}"
-}
-
-
-
+app.add_middleware(GZipMiddleware)
 
 
 # APP ROUTES
@@ -41,6 +29,7 @@ headers = {
 async def index(request: Request):
     try:
         james = json.loads(DATA_FILE.read_text())
+        print(james)
     except (FileNotFoundError, json.JSONDecodeError):
         james = []
 
