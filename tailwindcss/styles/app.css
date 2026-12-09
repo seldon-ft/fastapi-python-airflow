@@ -3,6 +3,8 @@
 @source "../../templates";
 
 @theme {
-    --color-dark: #19161f;
+    --color-seldon: #12142A;
+    --color-seldon-paper: #FFFFFF;
+    --color-seldon-violet: #818cf8;
     --font-jetbrains: 'JetBrains Mono', monospace;
 }
