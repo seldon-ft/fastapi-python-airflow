@@ -3,8 +3,6 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import requests
-import os
-from dotenv import load_dotenv
 import json
 from pathlib import Path
 from fastapi.middleware.gzip import GZipMiddleware
