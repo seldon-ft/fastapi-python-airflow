@@ -30,27 +30,20 @@
     
     <div class="flex flex-row w-screen h-64 bg-paper">
         <table class="table-fixed">
-            {% for coin in james %}
+            
             <thead>
                 <tr>
-                    <th>{{ coin.name }}</th>
+                    <th>Cryto Name</th>
+                    <th>Value</th>
+                    <th>Price</th>
                 </tr>
             </thead>
+            {% for coin in james %}
             <tbody>
                 <tr>
-                    <td>The Sliding Mr. Bones (Next Stop, Pottersville)</td>
+                    <td>{{ coin.name }}</td>
                     <td>Malcolm Lockyer</td>
                     <td>1961</td>
-                </tr>
-                <tr>
-                <td>Shining Star</td>
-                <td>Earth, Wind, and Fire</td>
-                <td>1975</td>
-                </tr>
-                <tr>
-                <td>Shining Star</td>
-                <td>Earth, Wind, and Fire</td>
-                <td>1975</td>
                 </tr>
             </tboby>
             {% endfor %}
