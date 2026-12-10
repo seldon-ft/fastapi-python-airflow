@@ -27,13 +27,13 @@
 
 
 <section class="api-section">
-    <div class="flex flex-col w-50 h-64 bg-paper">
+    
+    <div class="flex flex-row w-screen h-64 bg-paper">
         <table class="table-fixed">
+            {% for coin in james %}
             <thead>
                 <tr>
-                    <th>james</th>
-                    <th>james</th>
-                    <th>james</th>
+                    <th>{{ coin.name }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -53,6 +53,7 @@
                 <td>1975</td>
                 </tr>
             </tboby>
+            {% endfor %}
         </table>
     </div>
 
