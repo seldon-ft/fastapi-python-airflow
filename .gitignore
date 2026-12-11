@@ -1,3 +1,6 @@
+# Airflow local state (AIRFLOW_HOME)
+airflow_home/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
