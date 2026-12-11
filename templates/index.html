@@ -28,24 +28,23 @@
 
 <section class="api-section">
     <div class="flex flex-row w-screen h-full bg-seldon justify-center">
-        <table class="table-fixed border-collaps items-center text-center font-jetbrains">
-            
+        <table class="table-fixed border-collapse border border-seldon-violet text-center font-jetbrains">
             <thead class="text-seldon-violet">
                 <tr>
-                    <th>Cryto Name</th>
-                    <th>Value</th>
-                    <th>Price</th>
+                    <th class="border border-seldon-violet px-4 py-2">Crypto Name</th>
+                    <th class="border border-seldon-violet px-4 py-2">Price</th>
+                    <th class="border border-seldon-violet px-4 py-2">Evolution (%)</th>
                 </tr>
             </thead>
-            {% for coin in james %}
             <tbody class="text-seldon-paper">
+                {% for coin in james %}
                 <tr>
-                    <td>{{ coin.name }}</td>
-                    <td>{{coin.current_price }}</td>
-                    <td>{{ coin.price_change_percentage_24h_in_currency }}</td>
+                    <td class="border border-seldon-violet px-4 py-2">{{ coin.name }}</td>
+                    <td class="border border-seldon-violet px-4 py-2">{{ coin.current_price }}</td>
+                    <td class="border border-seldon-violet px-4 py-2">{{ coin.price_change_percentage_24h_in_currency }}</td>
                 </tr>
-            </tboby>
-            {% endfor %}
+                {% endfor %}
+            </tbody>
         </table>
     </div>
 
