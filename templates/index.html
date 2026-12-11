@@ -20,18 +20,17 @@
 
 
 <section class="intro-section">
-    <div class="flex flex-col w-screen h-64 bg-seldon font-jetbrains items-center">
+    <div class="flex flex-col w-screen h-32 bg-seldon font-jetbrains items-center">
             <p class="text-seldon-paper justify-center text-center">The goal of the project is to fetch data from the CoinGecko API on an hourly basis using Airflow orchestration. I selected the top 5 values from a JSON file that contains API data</p>
         </div>
 </section>
 
 
 <section class="api-section">
-    
-    <div class="flex flex-row w-screen h-64 bg-paper">
-        <table class="table-fixed">
+    <div class="flex flex-row w-screen h-full bg-seldon justify-center">
+        <table class="table-fixed border-collaps items-center text-center font-jetbrains">
             
-            <thead>
+            <thead class="text-seldon-violet">
                 <tr>
                     <th>Cryto Name</th>
                     <th>Value</th>
@@ -39,7 +38,7 @@
                 </tr>
             </thead>
             {% for coin in james %}
-            <tbody>
+            <tbody class="text-seldon-paper">
                 <tr>
                     <td>{{ coin.name }}</td>
                     <td>{{coin.current_price }}</td>

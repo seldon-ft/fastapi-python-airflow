@@ -9,7 +9,7 @@ DATA_FILE = PROJECT_DIR / "data" / "data.json"
 load_dotenv(PROJECT_DIR / ".env")
 
 
-@dag(schedule="@hourly", start_date=datetime(2026, 12, 1), catchup=False)
+@dag(schedule="@daily", start_date=datetime(2026, 12, 1), catchup=False)
 def fetch_api():
 
     @task
